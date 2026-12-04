@@ -1,71 +1,71 @@
-# ZALOR – Ứng dụng chat thời gian thực
+# ZALOR – Real-time Chat Application
 
-Ứng dụng nhắn tin theo phong cách Zalo, xây bằng **MERN stack** và **Socket.io**. Hỗ trợ chat 1-1, chat nhóm, kết bạn, gửi ảnh/video/file và hiển thị trạng thái online theo thời gian thực.
+A Zalo-style messaging app built with the **MERN stack** and **Socket.io**. It supports one-to-one and group chat, friend requests, image/video/file sharing, and real-time online status.
 
-## Tính năng
+## Features
 
-### Tài khoản
-- Đăng ký, đăng nhập bằng **JWT**, mật khẩu băm bằng **bcrypt**
-- Cập nhật hồ sơ và ảnh đại diện (lưu trên **Cloudinary**)
-- Đổi mật khẩu, cài đặt tài khoản, xóa tài khoản
+### Account
+- Register and log in with **JWT**, passwords hashed with **bcrypt**
+- Update profile and avatar (stored on **Cloudinary**)
+- Change password, account settings, delete account
 
-### Bạn bè
-- Tìm kiếm người dùng
-- Gửi, chấp nhận, từ chối lời mời kết bạn
-- Danh sách bạn bè, tìm kiếm trong danh sách bạn bè
+### Friends
+- Search users
+- Send, accept, and decline friend requests
+- Friend list with search
 
-### Nhắn tin
-- Chat **1-1** và **chat nhóm** theo thời gian thực
-- Hỗ trợ nhiều loại tin nhắn: văn bản, **emoji**, hình ảnh, video, file
-- Trạng thái **đã xem**
-- **Thu hồi**, chỉnh sửa, xóa tin nhắn
-- Hiển thị trạng thái **online/offline** của bạn bè
+### Messaging
+- Real-time **one-to-one** and **group** chat
+- Multiple message types: text, **emoji**, images, videos, files
+- **Read** status
+- **Recall**, edit, and delete messages
+- Friends' **online/offline** status
 
-### Nhóm
-- Tạo nhóm, đổi tên và ảnh đại diện nhóm
-- Thêm, xóa thành viên, rời nhóm
-- Giải tán nhóm
+### Groups
+- Create groups, change group name and avatar
+- Add or remove members, leave a group
+- Delete a group
 
-## Kiến trúc thời gian thực
+## Real-time Architecture
 
-Server Socket.io chạy chung với Express:
+The Socket.io server runs alongside Express:
 
-| Sự kiện | Mô tả |
+| Event | Description |
 |---|---|
-| `userConnected` | Client báo người dùng đã online. Server cập nhật trạng thái và phát `userStatus` cho mọi người |
-| `joinRoom` | Tham gia phòng chat (cuộc trò chuyện 1-1 hoặc nhóm) để nhận tin nhắn mới |
-| `disconnect` | Cập nhật trạng thái offline và phát `userStatus` |
+| `userConnected` | Client reports the user is online. The server updates the status and broadcasts `userStatus` |
+| `joinRoom` | Join a chat room (one-to-one or group) to receive new messages |
+| `disconnect` | Marks the user offline and broadcasts `userStatus` |
 
-## Công nghệ
+## Tech Stack
 
-| Phần | Công nghệ |
+| Layer | Technologies |
 |---|---|
 | Frontend | React, React Router, Axios, Socket.io-client, emoji-picker-react |
 | Backend | Node.js, Express, Socket.io, Mongoose, JWT, bcrypt, Multer, Cloudinary |
-| Cơ sở dữ liệu | MongoDB |
+| Database | MongoDB |
 
-## Mô hình dữ liệu
+## Data Model
 
-- **User**: thông tin tài khoản, ảnh đại diện, trạng thái online
-- **FriendRequest**: lời mời kết bạn và trạng thái
-- **Group**: tên nhóm, ảnh đại diện, danh sách thành viên
-- **Message**: người gửi, người nhận (user hoặc group), loại tin nhắn (`text`, `image`, `video`, `emoji`, `file`), trạng thái đã xem, đã thu hồi
+- **User**: account info, avatar, online status
+- **FriendRequest**: friend request and its status
+- **Group**: group name, avatar, members
+- **Message**: sender, receiver (user or group), message type (`text`, `image`, `video`, `emoji`, `file`), read status, recalled flag
 
 ## REST API
 
-Backend chạy tại `http://localhost:5000/api`:
+The backend runs at `http://localhost:5000/api`:
 
-| Nhóm | Endpoint chính |
+| Group | Main endpoints |
 |---|---|
 | `/auth` | `POST /register`, `POST /login`, `PUT /me/password`, `PUT /me/settings`, `DELETE /me` |
-| `/users` | `GET /me`, `PUT /me` (cập nhật avatar), `GET /search`, `GET /:id` |
-| `/friends` | `GET /search`, `POST /requests`, `GET /requests`, `PATCH /requests/:requestId` (chấp nhận/từ chối), `GET /`, `GET /search-friends` |
-| `/groups` | `POST /`, `GET /`, `PATCH /:groupId`, `POST /:groupId/members`, `DELETE /:groupId/members/:memberId`, `DELETE /:groupId/members` (rời nhóm), `DELETE /:groupId` |
+| `/users` | `GET /me`, `PUT /me` (update avatar), `GET /search`, `GET /:id` |
+| `/friends` | `GET /search`, `POST /requests`, `GET /requests`, `PATCH /requests/:requestId` (accept/decline), `GET /`, `GET /search-friends` |
+| `/groups` | `POST /`, `GET /`, `PATCH /:groupId`, `POST /:groupId/members`, `DELETE /:groupId/members/:memberId`, `DELETE /:groupId/members` (leave group), `DELETE /:groupId` |
 | `/messages` | `POST /`, `GET /:receiverId`, `POST /mark-read/:receiverId`, `PUT /:messageId`, `DELETE /:messageId` |
 
-## Cài đặt và chạy
+## Getting Started
 
-**Yêu cầu:** Node.js ≥ 16, MongoDB (local hoặc MongoDB Atlas), tài khoản Cloudinary.
+**Requirements:** Node.js ≥ 16, MongoDB (local or MongoDB Atlas), a Cloudinary account.
 
 ### Backend
 ```bash
@@ -73,7 +73,7 @@ cd backend
 npm install
 ```
 
-Tạo file `backend/.env`:
+Create `backend/.env`:
 ```
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/zalor
@@ -94,19 +94,19 @@ npm install
 npm start
 ```
 
-Mở `http://localhost:3000`.
+Open `http://localhost:3000`.
 
-## Cấu trúc thư mục
+## Project Structure
 
 ```
 ├── backend/
-│   ├── config/         # Cấu hình Cloudinary
-│   ├── middleware/     # Xác thực JWT, Multer upload
+│   ├── config/         # Cloudinary config
+│   ├── middleware/     # JWT auth, Multer upload
 │   ├── models/         # User, FriendRequest, Group, Message
 │   ├── routes/         # auth, users, friends, groups, messages
 │   └── server.js       # Express + Socket.io
 └── frontend/src/
     ├── pages/          # Home (chat), Friends, CreateGroup, EditGroup, Profile, Settings, Login, Register
-    ├── services/       # Cấu hình Axios
-    └── AuthContext.js  # Quản lý trạng thái đăng nhập
+    ├── services/       # Axios config
+    └── AuthContext.js  # Auth state management
 ```
